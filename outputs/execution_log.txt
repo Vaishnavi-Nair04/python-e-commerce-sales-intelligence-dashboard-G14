@@ -1,0 +1,110 @@
+
+======================================================================
+  STEP 1: DATA CREATION
+======================================================================
+[generate_data] customers=305 products=60 orders=3560 -> data/
+
+======================================================================
+  STEP 2: CLEANING (re + Pandas) AND MERGING
+======================================================================
+Raw rows  -> orders: 3560, products: 60, customers: 305
+Duplicate orders removed      : 60
+Invalid order IDs removed     : 211  e.g. ['ORD-25-303', 'ORD202501301', 'ORD202500159', 'ORD202503177', 'ord-2025-00491']
+Invalid e-mails blanked       : 31
+Duplicate customers removed   : 5
+Prices cleaned (symbols/commas): 60
+Missing quantities filled     : 90
+Cancelled/Returned (excluded) : 411
+Final merged rows             : 3241
+
+======================================================================
+  STEP 3: KPIs (NumPy)
+======================================================================
+Total Revenue        : Rs. 16,145,487.00
+Total Orders         : 2,830
+Average Order Value  : Rs. 5,705.12
+Median Order Value   : Rs. 3,198.00
+Units Sold           : 5,234
+Unique Customers     : 300
+Avg MoM Growth       : 8.35%
+Best Month           : 2025-11 (Rs. 2,314,419)
+Cancel/Return Rate   : 12.68%
+
+======================================================================
+  STEP 4: ANALYSIS (groupby / pivot_table)
+======================================================================
+
+Top 10 products:
+     product_name       category      revenue  units
+      Table Lamp Home & Kitchen 1,816,212.00    348
+    Gaming Mouse    Electronics 1,560,964.00     76
+     Smart Watch    Electronics 1,540,773.00    117
+        Iron Box Home & Kitchen 1,390,227.00    163
+    Dumbbell Set         Sports   905,616.00    304
+        Sneakers        Fashion   876,252.00    548
+    Bedsheet Set Home & Kitchen   851,708.00    572
+         USB Hub    Electronics   848,484.00    196
+   Skipping Rope         Sports   706,692.00    188
+Badminton Racket         Sports   582,939.00    171
+
+Category share:
+       category      revenue  share_pct
+Home & Kitchen 5,110,563.00      31.65
+   Electronics 4,853,307.00      30.06
+        Sports 3,020,573.00      18.71
+        Beauty 1,526,051.00       9.45
+       Fashion 1,341,696.00       8.31
+         Books   293,297.00       1.82
+
+Region comparison:
+  region      revenue  orders  customers  avg_order_value
+  South 4,747,526.00     816         84         5,818.05
+   West 3,913,768.00     662         73         5,912.04
+  North 3,584,718.00     619         68         5,791.14
+Central 2,086,436.00     391         39         5,336.15
+   East 1,813,039.00     342         36         5,301.28
+
+Month-over-month growth (%):
+ month
+2025-01      NaN
+2025-02     8.04
+2025-03    -9.52
+2025-04    10.63
+2025-05    32.92
+2025-06     0.20
+2025-07    -1.29
+2025-08    -6.24
+2025-09    33.52
+2025-10     8.70
+2025-11    34.72
+2025-12   -19.83
+
+Seasonal index:
+ month      revenue  seasonal_index season
+  Jan   887,988.00            0.66    Low
+  Feb   959,400.00            0.71    Low
+  Mar   868,026.00            0.65    Low
+  Apr   960,261.00            0.71    Low
+  May 1,276,361.00            0.95 Normal
+  Jun 1,278,960.00            0.95 Normal
+  Jul 1,262,475.00            0.94 Normal
+  Aug 1,183,671.00            0.88 Normal
+  Sep 1,580,460.00            1.17   Peak
+  Oct 1,717,895.00            1.28   Peak
+  Nov 2,314,419.00            1.72   Peak
+  Dec 1,855,571.00            1.38   Peak
+
+Peak season months: ['Sep', 'Oct', 'Nov', 'Dec']
+
+======================================================================
+  STEP 5: VISUALIZATION (Matplotlib)
+======================================================================
+Saved outputs/dashboard.png
+Saved outputs/revenue_trend.png
+Saved outputs/top_products.png
+Saved outputs/category_share.png
+Saved outputs/region_sales.png
+Saved outputs/seasonal_index.png
+Saved outputs/region_month_heatmap.png
+
+Done. Project executed successfully.
