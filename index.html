@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E-Commerce Sales Intelligence Dashboard</title>
+<style>
+:root{--navy:#1f3a5f;--acc:#f58518;--bg:#f4f7fb;--card:#fff;--txt:#222}
+*{box-sizing:border-box}
+body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--txt)}
+header{background:var(--navy);color:#fff;padding:28px 20px;text-align:center}
+header h1{margin:0 0 6px;font-size:28px}
+header p{margin:0;opacity:.85}
+main{max-width:1100px;margin:auto;padding:20px}
+h2{color:var(--navy);border-left:5px solid var(--acc);padding-left:10px;margin-top:34px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.kpi{background:var(--card);border-radius:10px;padding:16px;text-align:center;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.kpi b{display:block;font-size:24px;color:var(--navy)}
+.kpi span{font-size:14px;color:#555}
+img{max-width:100%;height:auto;background:#fff;border-radius:8px;box-shadow:0 1px 4px rgba(0,0,0,.15)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+pre{background:#1e1e1e;color:#d4d4d4;padding:16px;border-radius:8px;overflow-x:auto;font-size:13px;line-height:1.4}
+a{color:var(--navy)}
+footer{text-align:center;padding:20px;color:#666;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+<h1>E-Commerce Sales Intelligence Dashboard</h1>
+<p>Python PG Group Project &middot; P3 &middot; Group G14 &middot; Vaishnavi Nair (FM1110)</p>
+</header>
+<main>
+<h2>Key KPIs</h2>
+<div class="kpis">
+<div class="kpi"><b>Rs. 1.61 Cr</b><span>Total Revenue</span></div>
+<div class="kpi"><b>2,830</b><span>Total Orders</span></div>
+<div class="kpi"><b>Rs. 5,705</b><span>Average Order Value</span></div>
+<div class="kpi"><b>8.35%</b><span>Avg Month-over-Month Growth</span></div>
+<div class="kpi"><b>November</b><span>Best Month</span></div>
+</div>
+
+<h2>Dashboard</h2>
+<img src="outputs/dashboard.png" alt="Sales dashboard">
+
+<h2>Charts</h2>
+<div class="grid">
+<img src="outputs/revenue_trend.png" alt="Revenue trend">
+<img src="outputs/top_products.png" alt="Top 10 products">
+<img src="outputs/category_share.png" alt="Category share">
+<img src="outputs/region_sales.png" alt="Region sales">
+<img src="outputs/seasonal_index.png" alt="Seasonal index">
+<img src="outputs/region_month_heatmap.png" alt="Region by month heatmap">
+</div>
+
+<h2>Program Output (python main.py)</h2>
+<pre>======================================================================
+  STEP 1: DATA CREATION
+======================================================================
+[generate_data] customers=305 products=60 orders=3560 -&gt; data/
+
+======================================================================
+  STEP 2: CLEANING (re + Pandas) AND MERGING
+======================================================================
+Raw rows  -&gt; orders: 3560, products: 60, customers: 305
+Duplicate orders removed      : 60
+Invalid order IDs removed     : 211  e.g. [&#x27;ORD-25-303&#x27;, &#x27;ORD202501301&#x27;, &#x27;ORD202500159&#x27;, &#x27;ORD202503177&#x27;, &#x27;ord-2025-00491&#x27;]
+Invalid e-mails blanked       : 31
+Duplicate customers removed   : 5
+Prices cleaned (symbols/commas): 60
+Missing quantities filled     : 90
+Cancelled/Returned (excluded) : 411
+Final merged rows             : 3241
+
+======================================================================
+  STEP 3: KPIs (NumPy)
+======================================================================
+Total Revenue        : Rs. 16,145,487.00
+Total Orders         : 2,830
+Average Order Value  : Rs. 5,705.12
+Median Order Value   : Rs. 3,198.00
+Units Sold           : 5,234
+Unique Customers     : 300
+Avg MoM Growth       : 8.35%
+Best Month           : 2025-11 (Rs. 2,314,419)
+Cancel/Return Rate   : 12.68%
+
+======================================================================
+  STEP 4: ANALYSIS (groupby / pivot_table)
+======================================================================
+
+Top 10 products:
+     product_name       category      revenue  units
+      Table Lamp Home &amp; Kitchen 1,816,212.00    348
+    Gaming Mouse    Electronics 1,560,964.00     76
+     Smart Watch    Electronics 1,540,773.00    117
+        Iron Box Home &amp; Kitchen 1,390,227.00    163
+    Dumbbell Set         Sports   905,616.00    304
+        Sneakers        Fashion   876,252.00    548
+    Bedsheet Set Home &amp; Kitchen   851,708.00    572
+         USB Hub    Electronics   848,484.00    196
+   Skipping Rope         Sports   706,692.00    188
+Badminton Racket         Sports   582,939.00    171
+
+Category share:
+       category      revenue  share_pct
+Home &amp; Kitchen 5,110,563.00      31.65
+   Electronics 4,853,307.00      30.06
+        Sports 3,020,573.00      18.71
+        Beauty 1,526,051.00       9.45
+       Fashion 1,341,696.00       8.31
+         Books   293,297.00       1.82
+
+Region comparison:
+  region      revenue  orders  customers  avg_order_value
+  South 4,747,526.00     816         84         5,818.05
+   West 3,913,768.00     662         73         5,912.04
+  North 3,584,718.00     619         68         5,791.14
+Central 2,086,436.00     391         39         5,336.15
+   East 1,813,039.00     342         36         5,301.28
+
+Month-over-month growth (%):
+ month
+2025-01      NaN
+2025-02     8.04
+2025-03    -9.52
+2025-04    10.63
+2025-05    32.92
+2025-06     0.20
+2025-07    -1.29
+2025-08    -6.24
+2025-09    33.52
+2025-10     8.70
+2025-11    34.72
+2025-12   -19.83
+
+Seasonal index:
+ month      revenue  seasonal_index season
+  Jan   887,988.00            0.66    Low
+  Feb   959,400.00            0.71    Low
+  Mar   868,026.00            0.65    Low
+  Apr   960,261.00            0.71    Low
+  May 1,276,361.00            0.95 Normal
+  Jun 1,278,960.00            0.95 Normal
+  Jul 1,262,475.00            0.94 Normal
+  Aug 1,183,671.00            0.88 Normal
+  Sep 1,580,460.00            1.17   Peak
+  Oct 1,717,895.00            1.28   Peak
+  Nov 2,314,419.00            1.72   Peak
+  Dec 1,855,571.00            1.38   Peak
+
+Peak season months: [&#x27;Sep&#x27;, &#x27;Oct&#x27;, &#x27;Nov&#x27;, &#x27;Dec&#x27;]
+
+======================================================================
+  STEP 5: VISUALIZATION (Matplotlib)
+======================================================================
+Saved outputs/dashboard.png
+Saved outputs/revenue_trend.png
+Saved outputs/top_products.png
+Saved outputs/category_share.png
+Saved outputs/region_sales.png
+Saved outputs/seasonal_index.png
+Saved outputs/region_month_heatmap.png
+
+Done. Project executed successfully.</pre>
+
+<h2>Code Execution Screenshots</h2>
+<div class="grid">
+<img src="screenshots/run_1_cleaning_kpis.png" alt="Run 1">
+<img src="screenshots/run_2_analysis.png" alt="Run 2">
+<img src="screenshots/run_3_visualization.png" alt="Run 3">
+</div>
+
+<h2>Project Links</h2>
+<p><a href="https://github.com/Vaishnavi-Nair04/python-ecommerce-sales-G14">GitHub repository</a> &middot;
+<a href="outputs/cleaned_merged_orders.csv">Cleaned dataset (CSV)</a></p>
+</main>
+<footer>Built with Python, Pandas, NumPy and Matplotlib</footer>
+</body>
+</html>
